@@ -1,0 +1,25 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+backend/Myenv/
+venv/
+.venv/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite database & logs
+backend/db.sqlite3
+*.sqlite3
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

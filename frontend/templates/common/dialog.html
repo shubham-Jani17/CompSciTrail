@@ -1,0 +1,38 @@
+<div
+    class="modal fade"
+    id="{{ dialog_id|default:'confirmDialog' }}"
+    tabindex="-1"
+    aria-labelledby="{{ dialog_id|default:'confirmDialog' }}Label"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="{{ dialog_id|default:'confirmDialog' }}Label">
+                    {{ title|default:"Confirm Action" }}
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">{{ message|default:"Are you sure you want to continue?" }}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    {{ cancel_label|default:"Cancel" }}
+                </button>
+                {% if form_action %}
+                <form method="{{ form_method|default:'post' }}" action="{{ form_action }}" class="d-inline">
+                    {% if form_method|default:"post"|lower == "post" %}{% csrf_token %}{% endif %}
+                    {% include "common/button.html" with label=confirm_label|default:"Confirm" type="submit" variant=confirm_variant|default:"danger" %}
+                </form>
+                {% elif confirm_url %}
+                <a href="{{ confirm_url }}" class="btn btn-{{ confirm_variant|default:'danger' }}">
+                    {{ confirm_label|default:"Confirm" }}
+                </a>
+                {% else %}
+                {% include "common/button.html" with label=confirm_label|default:"Confirm" type=confirm_type|default:"button" variant=confirm_variant|default:"danger" %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

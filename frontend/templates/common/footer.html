@@ -1,0 +1,16 @@
+<footer class="bg-body-tertiary border-top py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p class="mb-0 text-body-secondary small">
+            {% if footer_text %}{{ footer_text }}{% else %}&copy; CompSciTrail. All rights reserved.{% endif %}
+        </p>
+        {% if footer_links %}
+        <ul class="nav">
+            {% for link in footer_links %}
+            <li class="nav-item">
+                <a class="nav-link px-2 text-body-secondary small" href="{{ link.url|default:'#' }}">{{ link.label }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</footer>

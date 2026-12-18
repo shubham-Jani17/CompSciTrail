@@ -1,0 +1,44 @@
+<header>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom" aria-label="{{ nav_aria_label|default:'Primary navigation' }}">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="{{ brand_url|default:'/' }}">
+                {{ brand_name|default:"CompSciTrail" }}
+            </a>
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#{{ nav_id|default:'mainNavbar' }}"
+                aria-controls="{{ nav_id|default:'mainNavbar' }}"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="{{ nav_id|default:'mainNavbar' }}">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    {% for item in nav_items %}
+                    <li class="nav-item">
+                        <a
+                            class="nav-link{% if item.active %} active{% endif %}"
+                            href="{{ item.url|default:'#' }}"
+                            {% if item.active %}aria-current="page"{% endif %}
+                        >
+                            {{ item.label }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% if nav_actions %}
+                <div class="d-flex gap-2">
+                    {% for action in nav_actions %}
+                    <a class="btn btn-{{ action.variant|default:'outline-primary' }} btn-sm" href="{{ action.url|default:'#' }}">
+                        {{ action.label }}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+</header>

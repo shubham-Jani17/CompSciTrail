@@ -1,0 +1,11 @@
+<button
+    type="{{ type|default:'button' }}"
+    class="btn btn-{{ variant|default:'primary' }}{% if size %} btn-{{ size }}{% endif %}{% if extra_classes %} {{ extra_classes }}{% endif %}"
+    {% if id %}id="{{ id }}"{% endif %}
+    {% if name %}name="{{ name }}"{% endif %}
+    {% if value %}value="{{ value }}"{% endif %}
+    {% if aria_label %}aria-label="{{ aria_label }}"{% endif %}
+    {% if disabled %}disabled{% endif %}
+>
+    {{ label|default:"Submit" }}
+</button>

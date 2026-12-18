@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}User Panel — CompSciTrail{% endblock %}
+
+{% block content %}
+<section class="container py-4 py-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="h3 mb-1">User Panel</h1>
+            <p class="text-body-secondary mb-0">Track your learning progress and resources.</p>
+        </div>
+        <div>
+            <button
+                type="button"
+                class="btn btn-outline-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#{{ login_prompt.dialog_id|default:'authPromptDialog' }}"
+            >
+                Account Prompt
+            </button>
+        </div>
+    </div>
+
+    {% include "common/table.html" with headings=headings rows=rows empty_message="No enrolled courses yet." %}
+    {% include "common/dialog.html" with dialog_id=login_prompt.dialog_id title=login_prompt.title message=login_prompt.message confirm_label=login_prompt.confirm_label confirm_variant=login_prompt.confirm_variant confirm_url=login_prompt.confirm_url cancel_label=login_prompt.cancel_label %}
+</section>
+{% endblock %}

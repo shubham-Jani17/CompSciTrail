@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Curriculum — CompSciTrail{% endblock %}
+
+{% block content %}
+<section class="container py-4 py-md-5">
+    <h1 class="h3 mb-3">Curriculum</h1>
+    {% include "common/table.html" with headings=headings rows=rows empty_message="No curriculum modules published yet." %}
+</section>
+{% endblock %}

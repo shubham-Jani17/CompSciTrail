@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In — CompSciTrail{% endblock %}
+
+{% block content %}
+<section class="container py-4 py-md-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-3">Sign In</h1>
+                    <form method="post" action="">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ return_url }}">
+                        {% include "common/input.html" with label="Username or Email" type="text" name="username" placeholder="Enter your username" required=True %}
+                        {% include "common/input.html" with label="Password" type="password" name="password" placeholder="Enter your password" required=True %}
+                        {% include "common/button.html" with label="Sign In" type="submit" variant="primary" extra_classes="w-100" %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
