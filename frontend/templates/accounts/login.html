@@ -9,6 +9,9 @@
             <div class="card shadow-sm">
                 <div class="card-body p-4">
                     <h1 class="h4 mb-3">Sign In</h1>
+                    {% if error_message %}
+                    <div class="alert alert-danger" role="alert">{{ error_message }}</div>
+                    {% endif %}
                     <form method="post" action="">
                         {% csrf_token %}
                         <input type="hidden" name="next" value="{{ return_url }}">

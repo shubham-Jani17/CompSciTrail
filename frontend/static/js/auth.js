@@ -36,7 +36,7 @@
         const defaultUrl = fallback || "/";
         const params = new URLSearchParams(window.location.search);
         const candidate = (params.get("next") || params.get("return_url") || "").trim();
-        if (candidate.startsWith("/") && !candidate.startsWith("//")) {
+        if (candidate.startsWith("/") && !candidate.startsWith("//") && !candidate.startsWith("/\\")) {
             return candidate;
         }
         return defaultUrl;

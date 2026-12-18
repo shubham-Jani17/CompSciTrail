@@ -37,6 +37,25 @@ class PanelAndComponentTests(TestCase):
         self.assertContains(login, 'name="next" value="/accounts/"')
         self.assertNotContains(login, "evil.example.com")
 
+    def test_login_post_success_and_error_cases(self):
+        get_user_model().objects.create_user(username="learner1", password="StrongPass123!")
+
+        bad = self.client.post("/accounts/login/", {"username": "learner1", "password": "wrong"})
+        self.assertEqual(bad.status_code, 401)
+        self.assertContains(bad, "Invalid username or password.", status_code=401)
+
+        ok = self.client.post(
+            "/accounts/login/?next=/curriculum/",
+            {"username": "learner1", "password": "StrongPass123!", "next": "/curriculum/"},
+        )
+        self.assertRedirects(ok, "/curriculum/", fetch_redirect_response=False)
+
+        blocked = self.client.post(
+            "/accounts/login/",
+            {"username": "learner1", "password": "StrongPass123!", "next": "https://evil.example.com/"},
+        )
+        self.assertRedirects(blocked, "/accounts/", fetch_redirect_response=False)
+
     def test_web_admin_panel_renders(self):
         response = self.client.get("/web-admin/")
         self.assertEqual(response.status_code, 200)
